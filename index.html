@@ -1,0 +1,57 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Lore26 — Your 2026 recap</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Turn 18 questions into your personal 2026 recap, three awards and six shareable story cards.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lore26">
+<meta property="og:title" content="Lore26 — Every year has lore. Let’s see yours.">
+<meta property="og:description" content="18 questions. Three personal awards. Six story cards. Unpack your 2026.">
+<meta property="og:image" content="preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lore26 — Your 2026 recap, surrounded by a mixtape, cherries, a smiling star and a camera.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lore26 — Your 2026 recap">
+<meta name="twitter:description" content="Unpack your year in 18 questions and collect your Lore Awards.">
+<meta name="twitter:image" content="preview.png">
+<!-- deployment -->
+<style>
+@font-face{font-family:B;src:url(bricolage-grotesque-latin-wght-normal.woff2);font-weight:200 800}
+@font-face{font-family:D;src:url(dm-sans-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:C;src:url(hand.woff2)}
+*{box-sizing:border-box}body{margin:0;color:#1d1b19;background-color:#fffaed;background-image:linear-gradient(#94774410 1px,transparent 1px),linear-gradient(90deg,#94774410 1px,transparent 1px);background-size:28px 28px;font:500 18px D,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:28px 5%;position:absolute;width:100%;z-index:1}
+button,select,input,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{border:none;background:none;font-weight:700;transition:transform .16s}button:hover{transform:translateY(-3px)}
+.logo{font:800 36px B;letter-spacing:-2px;display:flex;align-items:center;gap:6px}.logo svg{width:32px}.help{font-size:15px;display:flex;gap:8px;align-items:center}.help i{border:2px solid;border-radius:50%;width:22px;font-style:normal}
+main{min-height:100svh;display:grid;place-items:center;text-align:center;padding:110px 0 70px;overflow:hidden}
+section{position:relative;width:min(100%,1280px);animation:enter .3s ease-out}@keyframes enter{from{opacity:0;translate:0 8px}}
+h1,h2{font:800 clamp(48px,7.2vw,92px)/.99 B,sans-serif;letter-spacing:-.065em;margin:24px auto 34px}em{font-style:normal;color:#ee4935;position:relative}em svg{position:absolute;width:103%;top:94%;left:0}
+p{line-height:1.5;max-width:470px;margin:0 auto 32px;color:#504d46}
+.primary{background:#1d1b19;color:white;border-radius:60px;padding:19px 32px;font-size:19px;display:inline-flex;gap:22px;align-items:center;justify-content:center}.primary svg{width:25px}
+small{display:block;margin-top:20px;font-size:14px;color:#686357}
+.tag{font:26px C,cursive;transform:rotate(-4deg);display:inline-block;background:#ffdc61;padding:1px 17px;clip-path:polygon(0 0,100% 3%,98% 45%,100% 100%,0 97%,2% 60%)}
+.art{position:absolute;width:15%;filter:drop-shadow(2px 5px 2px #492f2326);pointer-events:none}.tape{left:2%;top:-8%;transform:rotate(-17deg)}.star{right:3%;top:-10%;transform:rotate(13deg);width:14%}.fruit{left:11%;bottom:0;width:12%;transform:rotate(-13deg)}.cam{right:8%;bottom:2%;transform:rotate(14deg)}
+.panel,dialog{max-width:540px;width:92%;padding:32px;background:#fffdf6;border:2px solid;border-radius:24px;box-shadow:5px 6px #1d1b19}dialog::backdrop{background:#23180d66}h2{font-size:42px;line-height:1.06}input,textarea,select,.option{width:100%;padding:14px;border:1.5px solid;border-radius:14px;background:white;margin:5px 0}.active,.option:hover{background:#ffdf70}progress{accent-color:#ed4835;width:100%;margin-top:15px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:20px}.row button{font-size:16px}.row .primary{padding:14px 24px}canvas{width:min(100%,34vh);display:block;margin:auto;border:1px solid;box-shadow:4px 5px;border-radius:8px}.results{width:min(94%,430px)}.results select{width:auto;padding:9px;font-size:16px}
+@media(max-width:740px){header{padding:20px 4%}.logo{font-size:30px}.help{font-size:13px}h1{font-size:10.5vw;margin:18px 0 24px}p{width:84%;font-size:16px}.tag{font-size:20px}.art{width:23%}.tape{top:-23%;left:3%}.star{top:-26%;right:3%;width:20%}.fruit{bottom:-32%;left:6%;width:19%}.cam{bottom:-33%}main{padding:94px 0 55px}.home{margin:90px auto 115px}.panel{padding:22px}h2{font-size:34px}}
+.note{font:27px C;color:#ae3626;margin:12px auto 0;min-height:35px}.note:not(:empty){animation:pop .32s ease-out}.mascot .star{position:static;width:125px;animation:bob .7s infinite alternate}.results canvas{animation:pop .35s ease-out}.results nav{display:flex;justify-content:space-between;margin:14px 0;font-size:16px}.results nav button:last-child{color:#ac3222}
+
+@keyframes pop{from{opacity:0;transform:scale(.9) rotate(-3deg)}}@keyframes bob{to{transform:translateY(-10px) rotate(-10deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}button:disabled{opacity:.4;cursor:default}</style>
+<header><button class=logo onclick="home()"><svg viewBox="0 0 40 40"><path stroke="#ee4935" stroke-width="7" d="M20 0V40M0 20H40M6 6L34 34M6 34L34 6"/></svg>lore26.</button><button class=help onclick="info.showModal()"><i>?</i>How it works</button></header>
+<dialog id=info><h2>How it works</h2><p>Answer 18 questions about 2026. Estimates are welcome. Skip anything you’d like to keep private.</p><p>Pick a theme, then save or share your six story cards. Answers stay in this tab until you refresh or start over. We count visits with Vercel Web Analytics. Your answers aren’t sent. Check names and memories before sharing.</p><button class=primary onclick="info.close()">Got it</button></dialog>
+<main id=app></main><template id=landing><section class=home>
+<svg class="art tape" viewBox="0 0 200 145" stroke="#201d1c" stroke-width="4" stroke-linejoin="round">
+<rect x="6" y="6" width="188" height="133" rx="17" stroke="white" stroke-width="11"/>
+<rect x="8" y="7" width="184" height="130" rx="12" fill="#85bafa"/>
+<rect x="20" y="19" width="160" height="83" rx="8" fill="#fff7de"/>
+<text x="100" y="46" text-anchor="middle" font-family="C" font-size="26" stroke="none">mix '26</text>
+<path stroke="#f34c34" stroke-width="10" d="M22 65H178"/><path stroke="#ffca36" stroke-width="10" d="M22 75H178"/>
+<rect x="41" y="53" width="118" height="36" rx="18"/><g fill="#fff"><circle cx="61" cy="71" r="12"/><circle cx="139" cy="71" r="12"/></g><path stroke="#bbb" d="M84 71H116"/><path fill="#588edf" d="M37 136L47 112H153L163 136Z"/><circle cx="65" cy="125" r="4"/><circle cx="135" cy="125" r="4"/></svg>
+<svg class="art star" viewBox="0 0 180 180" stroke-linecap="round" stroke-linejoin="round"><path id=s d="M88 12Q95 5 100 18L118 60L161 63Q179 64 165 78L132 107L141 154Q143 168 130 161L90 139L48 162Q34 169 38 151L47 108L13 77Q2 65 19 64L65 59Z" fill="#ffda44" stroke="white" stroke-width="15"/><use href="#s" style="display:none"/><path d="M88 12Q95 5 100 18L118 60L161 63Q179 64 165 78L132 107L141 154Q143 168 130 161L90 139L48 162Q34 169 38 151L47 108L13 77Q2 65 19 64L65 59Z" fill="#ffda44" stroke="#201d1c" stroke-width="4"/><path d="M77 77v13m25-13v13" stroke="black" stroke-width="8"/><path d="M66 100Q90 133 114 100" fill="none" stroke="black" stroke-width="5"/></svg>
+<svg class="art fruit" viewBox="0 0 160 158" stroke="#241d1a" stroke-width="4"><path d="M43 100Q85 69 100 13Q96 52 118 116" fill="none" stroke="white" stroke-width="17"/><path d="M43 100Q85 69 100 13Q96 52 118 116" fill="none" stroke-width="6"/><path d="M97 25Q57 -2 24 30Q69 52 97 25Z" fill="#85bc55"/><g fill="#f14437"><circle cx="43" cy="104" r="35"/><circle cx="115" cy="114" r="35"/></g><path d="M22 98q2-10 12-12m61 22q2-10 12-12" fill="none" stroke="white" stroke-width="7" stroke-linecap="round"/></svg>
+<svg class="art cam" viewBox="0 0 200 155" stroke="#1c1920" stroke-width="4" stroke-linejoin="round"><path d="M12 46H26V25H52V46H72L83 15H136L147 46H188V140H12Z" stroke="white" stroke-width="17"/><path d="M24 46V26H53V46M63 42L78 15H135L150 42" fill="#9881dc"/><rect x="9" y="38" width="182" height="103" rx="14" fill="#c2adff"/><path d="M10 71H190V120H10Z" fill="#9781df"/><circle cx="106" cy="90" r="46" fill="#fff9e9"/><circle cx="106" cy="90" r="35" fill="#39354b"/><circle cx="96" cy="79" r="10" fill="white" stroke="none"/><circle cx="30" cy="55" r="8" fill="#ff5842"/><path d="M151 51h25v10h-25Z" fill="#ffdb51"/></svg>
+<div class=tag>Your 2026 recap</div>
+<h1>Every year has lore.<br>Let’s see <em>yours.<svg viewBox="0 0 300 24"><path d="M4 18Q133 -5 295 12Q211 8 97 21" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round"/></svg></em></h1>
+<p>18 questions about the things you survived, the things you loved, and the things we don’t talk about.</p>
+<button class=primary onclick="quiz(0)">Unpack my 2026 <svg viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" stroke="white" stroke-width="2" fill="none"/></svg></button>
+<small>2 minutes · No signup · Just vibes</small></section></template>
+<script src="moments.js"></script><script src="app.js"></script></html>
