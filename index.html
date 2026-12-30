@@ -1,10 +1,10 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Lore26 — Your 2026 recap</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="description" content="Turn 18 questions into your personal 2026 recap, three awards and six shareable story cards.">
+<meta name="description" content="Turn 16 questions into your personal 2026 recap, three awards and six shareable story cards.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lore26">
 <meta property="og:title" content="Lore26 — Every year has lore. Let’s see yours.">
-<meta property="og:description" content="18 questions. Three personal awards. Six story cards. Unpack your 2026.">
+<meta property="og:description" content="16 questions. Three personal awards. Six story cards. Unpack your 2026.">
 <meta property="og:image" content="preview.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -12,7 +12,7 @@
 <meta property="og:image:alt" content="Lore26 — Your 2026 recap, surrounded by a mixtape, cherries, a smiling star and a camera.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lore26 — Your 2026 recap">
-<meta name="twitter:description" content="Unpack your year in 18 questions and collect your Lore Awards.">
+<meta name="twitter:description" content="Unpack your year in 16 questions and collect your Lore Awards.">
 <meta name="twitter:image" content="preview.png">
 <!-- deployment -->
 <style>
@@ -35,9 +35,9 @@ small{display:block;margin-top:20px;font-size:14px;color:#686357}
 @media(max-width:740px){header{padding:20px 4%}.logo{font-size:30px}.help{font-size:13px}h1{font-size:10.5vw;margin:18px 0 24px}p{width:84%;font-size:16px}.tag{font-size:20px}.art{width:23%}.tape{top:-23%;left:3%}.star{top:-26%;right:3%;width:20%}.fruit{bottom:-32%;left:6%;width:19%}.cam{bottom:-33%}main{padding:94px 0 55px}.home{margin:90px auto 115px}.panel{padding:22px}h2{font-size:34px}}
 .note{font:27px C;color:#ae3626;margin:12px auto 0;min-height:35px}.note:not(:empty){animation:pop .32s ease-out}.mascot .star{position:static;width:125px;animation:bob .7s infinite alternate}.results canvas{animation:pop .35s ease-out}.results nav{display:flex;justify-content:space-between;margin:14px 0;font-size:16px}.results nav button:last-child{color:#ac3222}
 
-@keyframes pop{from{opacity:0;transform:scale(.9) rotate(-3deg)}}@keyframes bob{to{transform:translateY(-10px) rotate(-10deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}button:disabled{opacity:.4;cursor:default}</style>
+@keyframes pop{from{opacity:0;transform:scale(.9) rotate(-3deg)}}@keyframes bob{to{transform:translateY(-10px) rotate(-10deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}button:disabled{opacity:.4;cursor:default}.picks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.picks button{margin:0;font-size:16px;padding:12px 5px}.q1,.q13,.q17{grid-template-columns:repeat(3,1fr)}.entry,#portrait{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px}.upload,#lookup,#tags button,#plus{background:#ffe084;border-radius:14px;padding:10px;font:bold 15px D;cursor:pointer;margin:3px}#portrait img{width:70px;height:70px;object-fit:cover;border-radius:50%}[hidden]{display:none!important}.panel small{margin-top:6px}.panel h2{margin:15px 0 22px}.panel .row{margin-top:6px}</style>
 <header><button class=logo onclick="home()"><svg viewBox="0 0 40 40"><path stroke="#ee4935" stroke-width="7" d="M20 0V40M0 20H40M6 6L34 34M6 34L34 6"/></svg>lore26.</button><button class=help onclick="info.showModal()"><i>?</i>How it works</button></header>
-<dialog id=info><h2>How it works</h2><p>Answer 18 questions about 2026. Estimates are welcome. Skip anything you’d like to keep private.</p><p>Pick a theme, then save or share your six story cards. Answers stay in this tab until you refresh or start over. We count visits with Vercel Web Analytics. Your answers aren’t sent. Check names and memories before sharing.</p><button class=primary onclick="info.close()">Got it</button></dialog>
+<dialog id=info><h2>How it works</h2><p>Answer 16 questions about 2026. Estimates are welcome. Skip anything you’d like to keep private.</p><p>Pick a theme, then save or share your six story cards. Answers stay in this tab until you refresh or start over. We count visits with Vercel Web Analytics. Only an optional Telegram photo lookup sends your handle. Check names and memories before sharing.</p><button class=primary onclick="info.close()">Got it</button></dialog>
 <main id=app></main><template id=landing><section class=home>
 <svg class="art tape" viewBox="0 0 200 145" stroke="#201d1c" stroke-width="4" stroke-linejoin="round">
 <rect x="6" y="6" width="188" height="133" rx="17" stroke="white" stroke-width="11"/>
@@ -51,7 +51,7 @@ small{display:block;margin-top:20px;font-size:14px;color:#686357}
 <svg class="art cam" viewBox="0 0 200 155" stroke="#1c1920" stroke-width="4" stroke-linejoin="round"><path d="M12 46H26V25H52V46H72L83 15H136L147 46H188V140H12Z" stroke="white" stroke-width="17"/><path d="M24 46V26H53V46M63 42L78 15H135L150 42" fill="#9881dc"/><rect x="9" y="38" width="182" height="103" rx="14" fill="#c2adff"/><path d="M10 71H190V120H10Z" fill="#9781df"/><circle cx="106" cy="90" r="46" fill="#fff9e9"/><circle cx="106" cy="90" r="35" fill="#39354b"/><circle cx="96" cy="79" r="10" fill="white" stroke="none"/><circle cx="30" cy="55" r="8" fill="#ff5842"/><path d="M151 51h25v10h-25Z" fill="#ffdb51"/></svg>
 <div class=tag>Your 2026 recap</div>
 <h1>Every year has lore.<br>Let’s see <em>yours.<svg viewBox="0 0 300 24"><path d="M4 18Q133 -5 295 12Q211 8 97 21" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round"/></svg></em></h1>
-<p>18 questions about the things you survived, the things you loved, and the things we don’t talk about.</p>
+<p>16 questions about the things you survived, the things you loved, and the things we don’t talk about.</p>
 <button class=primary onclick="quiz(0)">Unpack my 2026 <svg viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" stroke="white" stroke-width="2" fill="none"/></svg></button>
 <small>2 minutes · No signup · Just vibes</small></section></template>
 <script src="moments.js"></script><script src="app.js"></script></html>
