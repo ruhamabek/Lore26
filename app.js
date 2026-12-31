@@ -91,7 +91,7 @@ function quiz(step){
  $('#skip').onclick=()=>{answers[i]='';if(profile)photo=null;if(tags)words=[];quiz(step+1)}
 }
 const styles=[['Scrapbook','#fffaed','#201e19','#db432c','B'],['Midnight','#14132c','#faf8ff','#baabff','B'],['Soft pink','#ffe1ef','#581434','#aa205b','D'],['Retro','#ffcf69','#462315','#a32c10','serif'],['Newspaper','#f4f2ef','#111','#444','serif']]
-const titles=['Yearbook','The stats','My 2026 lore','Character arc','Final verdict','Lore Awards']
+const titles=['Yearbook','The stats','On repeat','Character arc','Final verdict','Lore Awards']
 function results(){
  app.innerHTML=`<section class=results><div style="margin-bottom:15px"><select aria-label="Card">${titles.map(x=>'<option>'+x+'</option>').join('')}</select> <select aria-label="Theme">${styles.map(x=>'<option>'+x[0]+'</option>').join('')}</select></div><canvas width=1080 height=1920></canvas><nav><button id=prev>← Previous</button><button id=forward></button></nav><div class=row><button id=edit>Edit</button><button class=primary id=save>Save PNG ↓</button><button id=share>Share ↗</button></div><small id=status></small><button id=reset>Start over</button></section>`
  const forward=app.querySelector('#forward')
@@ -160,7 +160,36 @@ function draw(){
  wrap(a[id],y+37,860,88)
  })
  }
- const arc=parseInt(a[8])>=6?'Social Butterfly':parseInt(a[4])>=6?'Night Owl':choices[5].indexOf(a[5])>=3?'Tomorrow Expert':a[3]==='I healed'||a[11]?'Comeback Kid':'Quiet Survivor'
+ const story=yearStory(a)
+ // Fit complete sentences to the actual font metrics for each theme.
+ function prose(sentences,top,bottom){
+  let size=64,blocks,height
+  do{
+   c.font='650 '+size+'px D'
+   blocks=sentences.map(sentence=>{
+    const lines=['']
+    for(const word of sentence.split(' ')){
+     const next=(lines.at(-1)+' '+word).trim()
+     if(c.measureText(next).width>874)lines.push(word)
+     else lines[lines.length-1]=next
+    }
+    return lines
+   })
+   height=blocks.flat().length*size*1.19+(blocks.length-1)*26
+   if(height<=bottom-top)break
+   size-=2
+  }while(size>=24)
+  let y=top+(bottom-top-height)/2+size
+  c.textAlign='center'
+  c.fillStyle=ink
+  for(const block of blocks){
+   for(const row of block){
+    c.fillText(row,540,y)
+    y+=size*1.19
+   }
+   y+=26
+  }
+ }
  text('✳ lore26.',207,145,72,accent,300,'B')
  text(a[18]||'CLASS OF 2026',photo?674:740,137,47,ink,photo?430:500,'D')
  if(photo){
@@ -186,8 +215,8 @@ function draw(){
  line('My year in',396,114)
  line('2026',722,365,accent)
  sticker('cam',842,751,320,.23)
- tilt(540,936,-.06,()=>{box(-452,-91,904,182,yellow,5);text('The '+arc,0,31,97,black,840,'C')})
- items([9,10],1080,1730)
+ tilt(540,936,-.06,()=>{box(-452,-91,904,182,yellow,5);text(story.title,0,31,97,black,840,'C')})
+ prose(story.yearbook,1080,1710)
  }else if(page===1){
  banner('The stats')
  ;[0,4,8,5].forEach((id,k)=>{
@@ -210,8 +239,9 @@ function draw(){
  }else if(page===3){
  banner('My arc')
  sticker('fruit',904,473,219,.19)
- line('The '+arc,692,108,accent,'C')
- items([3,11,12,15],769,1750)
+ line('A note to myself',687,105,accent,'C')
+ prose(story.arc,770,1520)
+ line('I’m proud of you. ♡',1660,89,accent,'C')
  }else{
  line('Final verdict',428,136)
  tilt(540,762,-.065,()=>{
@@ -220,8 +250,8 @@ function draw(){
  text('✳   2026   ✳',0,171,63,black)
  })
  sticker('star',918,960,219,.18)
- items([1,13],1050,1590)
- line(!a[17]?'Some chapters stay private.':+a[17]>=8?'Would replay the highlights on loop.':+a[17]>=5?'Mixed reviews. Iconic cast.':'Glad I made it through.',1718,73,accent,'C')
+ prose(story.review,1060,1580)
+ line(story.verdict,1700,77,accent,'C')
  }
  c.fillStyle=ink;c.fillRect(63,1775,954,5)
  text(location.host||'Every year has lore.',416,1860,50,ink,708,'C')
